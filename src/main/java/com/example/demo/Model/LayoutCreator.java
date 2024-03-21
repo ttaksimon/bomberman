@@ -81,6 +81,17 @@ public class LayoutCreator {
         }
     }
 
+    private void createInsideWalls(int counter) {
+        for (int i = counter; i < 13-counter; i++) { // felső és alsó sor
+            gm.walls.add(new Wall(i*40, counter));
+            gm.walls.add(new Wall(i*40, 40*10));
+        }
+        for (int i = counter + 1; i < 11 - counter; i++) { // bal és jobb oszlop
+            gm.walls.add(new Wall(0, i * 40));
+            gm.walls.add(new Wall(12*40, i*40));
+        }
+    }
+
     private void createDzsungel(){
         for (int i = 2; i < 11; i+=2) {
             for (int j = 2; j < 9; j+=2) {

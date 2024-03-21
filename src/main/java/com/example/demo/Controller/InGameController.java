@@ -118,7 +118,7 @@ public class InGameController {
         control.moveMonster(gm.monsters.get(1));
     }
 
-    @FXML //ezt egyenlőre nem használjuk, majd arra kell, hogy a játékból vissza tudjunk menni a főoldalra (esc)
+    @FXML //ezt egyelőre nem használjuk, majd arra kell, hogy a játékból vissza tudjunk menni a főoldalra (esc)
     protected void goToMainPage() throws IOException {
         System.out.println("Főoldal");
         FXMLLoader fxmlMain = new FXMLLoader(BombermanApplication.class.getResource("mainPage-view.fxml"));
