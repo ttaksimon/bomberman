@@ -38,14 +38,18 @@ public class Monster extends Entity{
         monsterTimeline.play();
     }
 
-    public void stop(){
-        monsterTimeline.stop();
-    }
+//    public void stop(){
+//        monsterTimeline.stop();
+//    }
     public void pause() {
         monsterTimeline.pause();
     }
     public void resume() {
         monsterTimeline.play();
         System.out.println("Folytatás");
+    }
+    public void stop(){
+        if(monsterTimeline == null) return;
+        monsterTimeline.stop();
     }
 }

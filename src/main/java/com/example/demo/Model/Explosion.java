@@ -39,4 +39,8 @@ public class Explosion extends Entity{
         if (timeline == null) return;
         timeline.play();
     }
+    public void stop(){
+        if(timeline == null) return;
+        timeline.stop();
+    }
 }

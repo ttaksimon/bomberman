@@ -237,7 +237,9 @@ public class GameModel {
                     if (second == 5) {
                         lastPlayerTimeline.stop(); // Ha elértük a maximális iterációt, leállítjuk a timeline-ot
                         lastPlayerTimeline = null;
-                        stopTimers();
+                        //stopTimers();
+                        resetTimers();
+                        PowerUp.stopPowerUpTimer();
                         new WinStage(GameModel.this);
                     }
                 }
@@ -343,6 +345,21 @@ public class GameModel {
             if (player.id == playerId) return player;
         }
         return null;
+    }
+
+    public void resetTimers(){
+        for (int i = 0; i < players.size(); i++) {
+            players.get(i).stop();
+        }
+        for (int i = 0; i < monsters.size(); i++) {
+            monsters.get(i).stop();
+        }
+        for (int i = 0; i < bombs.size(); i++) {
+            bombs.get(i).stop();
+        }
+        for (int i = 0; i < explosions.size(); i++) {
+            explosions.get(i).stop();
+        }
     }
 
     public void stopTimers() {

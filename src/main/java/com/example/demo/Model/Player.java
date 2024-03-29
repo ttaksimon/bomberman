@@ -94,4 +94,9 @@ public class Player extends Entity{
         if (timeline == null) return;
         timeline.play();
     }
+
+    public void stop(){
+        if(timeline == null) return;
+        timeline.stop();
+    }
 }

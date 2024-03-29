@@ -52,51 +52,39 @@ public class PowerUp extends Entity{
 
     private static void isSnail(Player player, PowerUp powerUp) {
         player.removePowerUpByType(PowerUpType.ROLLERSKATE);
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                player.removePowerUp(powerUp);
-            }
-        }, milliSeconds);
+        timerStart(player, powerUp);
     }
     private static void isRollerskate(Player player, PowerUp powerUp) {
         player.removePowerUpByType(PowerUpType.SNAIL);
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                player.removePowerUp(powerUp);
-            }
-        }, milliSeconds);
+        timerStart(player, powerUp);
     }
     private static void isSmallerRadius(Player player, PowerUp powerUp) {
         player.removePowerUpByType(PowerUpType.BIGGERRADIUS);
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                player.removePowerUp(powerUp);
-            }
-        }, milliSeconds);
+        timerStart(player, powerUp);
     }
     private static void isBiggerRadius(Player player, PowerUp powerUp) {
         player.removePowerUpByType(PowerUpType.SMALLERRADIUS);
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                player.removePowerUp(powerUp);
-            }
-        }, milliSeconds);
+        timerStart(player, powerUp);
     }
     private static void isNoBombs(Player player, PowerUp powerUp) {
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                player.removePowerUp(powerUp);
-            }
-        }, milliSeconds);
+        timerStart(player, powerUp);
     }
     private static void isMoreBombs(Player player){
         if(player.getCountOfBombs() <= 3){ //maximum három bombája lehet a játékosnak
             player.addBomb();
         }
+    }
+
+    private static void timerStart(Player player, PowerUp powerUp){
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                player.removePowerUp(powerUp);
+            }
+        }, milliSeconds);
+    }
+
+    public static void stopPowerUpTimer(){
+        timer.cancel();
     }
 }
