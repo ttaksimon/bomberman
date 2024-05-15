@@ -3,6 +3,7 @@ package com.example.demo.Model;
 import com.example.demo.Controller.InGameController;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.paint.Color;
@@ -349,7 +350,10 @@ public class GameModel {
                                 lastPlayerTimeline.stop();
                                 lastPlayerTimeline = null;
                                 stopTimers();
-                                new WinStage(GameModel.this);
+                                Platform.runLater(() -> {
+                                    // Ide jön az a kód, ami a JavaFX UI-t módosítja
+                                    new WinStage(GameModel.this);  // Például egy új ablak megnyitása
+                                });
                             }
                         }
                     }));
@@ -361,10 +365,15 @@ public class GameModel {
             }
 
             if (this.players.isEmpty()) {
-                lastPlayerTimeline.stop();
+                if (this.lastPlayerTimeline != null) {
+                    this.lastPlayerTimeline.stop();
+                }
                 lastPlayerTimeline = null;
                 stopTimers();
-                new WinStage(GameModel.this);
+                Platform.runLater(() -> {
+                    // Ide jön az a kód, ami a JavaFX UI-t módosítja
+                    new WinStage(GameModel.this);  // Például egy új ablak megnyitása
+                });
             }
         }
     }
@@ -561,8 +570,11 @@ public class GameModel {
         for (int i = 0; i < explosions.size(); i++) {
             explosions.get(i).pause();
         }
-        igc.timeline.pause();
-        igc.timer.pause();
+        if (igc != null) {
+            igc.timeline.pause();
+            igc.timer.pause();
+        }
+
     }
 
     /**
