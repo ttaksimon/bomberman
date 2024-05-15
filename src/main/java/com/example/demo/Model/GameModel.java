@@ -3,7 +3,6 @@ package com.example.demo.Model;
 import com.example.demo.Controller.InGameController;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.paint.Color;
@@ -350,10 +349,7 @@ public class GameModel {
                                 lastPlayerTimeline.stop();
                                 lastPlayerTimeline = null;
                                 stopTimers();
-                                Platform.runLater(() -> {
-                                    // Ide jön az a kód, ami a JavaFX UI-t módosítja
-                                    new WinStage(GameModel.this);  // Például egy új ablak megnyitása
-                                });
+                                new WinStage(GameModel.this);
                             }
                         }
                     }));
@@ -365,15 +361,10 @@ public class GameModel {
             }
 
             if (this.players.isEmpty()) {
-                if (this.lastPlayerTimeline != null) {
-                    this.lastPlayerTimeline.stop();
-                }
+                lastPlayerTimeline.stop();
                 lastPlayerTimeline = null;
                 stopTimers();
-                Platform.runLater(() -> {
-                    // Ide jön az a kód, ami a JavaFX UI-t módosítja
-                    new WinStage(GameModel.this);  // Például egy új ablak megnyitása
-                });
+                new WinStage(GameModel.this);
             }
         }
     }
@@ -570,11 +561,8 @@ public class GameModel {
         for (int i = 0; i < explosions.size(); i++) {
             explosions.get(i).pause();
         }
-        if (igc != null) {
-            igc.timeline.pause();
-            igc.timer.pause();
-        }
-
+        igc.timeline.pause();
+        igc.timer.pause();
     }
 
     /**
@@ -631,14 +619,14 @@ public class GameModel {
             Player player = players.get(i);
             if(isHorizontal){
                 if (player.x >= from && player.x <= to &&
-                   ((player.y >= same1 && player.y < same1 + 40)||
-                    (player.y <= same2 && player.y > same2 - 40))){
+                        ((player.y >= same1 && player.y < same1 + 40)||
+                                (player.y <= same2 && player.y > same2 - 40))){
                     playerDeath(player);
                 }
             } else {
                 if (player.y >= from && player.y <= to &&
-                   ((player.x >= same1 && player.x < same1 + 40)||
-                    (player.x <= same2 && player.x > same2 - 40))){
+                        ((player.x >= same1 && player.x < same1 + 40)||
+                                (player.x <= same2 && player.x > same2 - 40))){
                     playerDeath(player);
                 }
             }
@@ -672,14 +660,14 @@ public class GameModel {
             T entity = iterator.next();
             if(isHorizontal){
                 if (entity.x >= from && entity.x <= to &&
-                   ((entity.y >= same1 && entity.y < same1 + 40)||
-                    (entity.y <= same2 && entity.y > same2 - 40))){
+                        ((entity.y >= same1 && entity.y < same1 + 40)||
+                                (entity.y <= same2 && entity.y > same2 - 40))){
                     iterator.remove();
                 }
             } else {
                 if(entity.y >= from && entity.y <= to &&
-                   ((entity.x >= same1 && entity.x < same1 + 40)||
-                   (entity.x <= same2 && entity.x > same2 - 40))){
+                        ((entity.x >= same1 && entity.x < same1 + 40)||
+                                (entity.x <= same2 && entity.x > same2 - 40))){
                     iterator.remove();
                 }
             }

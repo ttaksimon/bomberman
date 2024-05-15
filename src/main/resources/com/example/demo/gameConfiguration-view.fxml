@@ -171,12 +171,12 @@
                      </effect></Label>
                   <ImageView fitHeight="133.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                      <image>
-                        <Image url="@../../../keyboard.png" />
+                        <Image url="@../../../keyboard_1.png" />
                      </image>
                   </ImageView>
                   <ImageView fitHeight="133.0" fitWidth="200.0" layoutX="207.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                      <image>
-                        <Image url="@../../../keyboard.png" />
+                        <Image url="@../../../keyboard_2.png" />
                      </image>
                   </ImageView>
                </children>
